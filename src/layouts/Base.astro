@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string; }
+const { title, description = 'Tommy Lather — experiments, projects, and life. RF, telescopes, balloons, drones, and family.' } = Astro.props;
+const fullTitle = title ? `${title} · Tommy Lather` : 'Tommy Lather';
+const path = Astro.url.pathname;
+const links = [
+  ['/posts/', 'Log'],
+  ['/projects/', 'Projects'],
+  ['/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Tommy Lather" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">tommy<span>@</span>tdli</a>
+        <nav>
+          {links.map(([href, label]) => (
+            <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Tommy Lather · Davidson, NC</span>
+        <span><a href="/rss.xml">RSS</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

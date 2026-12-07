@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib';
+import { getProject } from '../data/projects';
+interface Props { posts: CollectionEntry<'posts'>[]; }
+const { posts } = Astro.props;
+---
+<ul class="postlist">
+  {posts.map((p) => (
+    <li>
+      <div class="meta">
+        {fmtDate(p.data.date)}
+        {getProject(p.data.project) && <> · <a href={`/projects/${p.data.project}/`}>{getProject(p.data.project)!.name}</a></>}
+        {p.data.draft && <> · <span style="color:var(--accent-2)">DRAFT</span></>}
+      </div>
+      <a class="title" href={`/posts/${p.id}/`}>{p.data.title}</a>
+      {p.data.summary && <p>{p.data.summary}</p>}
+    </li>
+  ))}
+</ul>
+{posts.length === 0 && <p class="muted">Nothing here yet.</p>}

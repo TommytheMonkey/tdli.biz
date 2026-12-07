@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib';
+import { projects } from '../data/projects';
+const posts = (await getPosts()).slice(0, 6);
+const lab = projects.filter((p) => p.section === 'lab');
+---
+<Base>
+  <div class="wrap wide">
+    <div class="hero">
+      <div class="kicker">Davidson, NC · field notes</div>
+      <h1>Ideas, experiments, and the stuff in between.</h1>
+      <p>I'm Tommy. I build things — software companies by day, antennas and balloons by night. This is where I write down what worked, what didn't, and what I'm trying next.</p>
+    </div>
+
+    <section>
+      <div class="section-head"><h2>In the lab</h2><a href="/projects/">All projects →</a></div>
+      <div class="grid">
+        {lab.map((p) => (
+          <a class="card" href={`/projects/${p.slug}/`}>
+            <span class={`status ${p.status}`}>{p.status}</span>
+            <h3>{p.name}</h3>
+            <p>{p.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Latest from the log</h2><a href="/posts/">Everything →</a></div>
+      <PostList posts={posts} />
+    </section>
+  </div>
+</Base>

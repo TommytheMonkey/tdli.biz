@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { projects } from '../../data/projects';
+import { getPosts } from '../../lib';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.project === project.slug);
+---
+<Base title={project.name} description={project.blurb}>
+  <div class="wrap">
+    <span class={`status ${project.status}`}>{project.status}</span>
+    <h1 style="margin-top:.6rem">{project.name}</h1>
+    <p class="muted" style="font-size:1.15rem">{project.blurb}</p>
+    <h2 style="font-size:1.2rem;margin-top:2.5rem">Log entries</h2>
+    <PostList posts={posts} />
+  </div>
+</Base>

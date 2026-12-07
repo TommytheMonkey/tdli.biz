@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import { getPosts } from '../../lib';
+const posts = await getPosts();
+const count = (slug: string) => posts.filter((p) => p.data.project === slug).length;
+const groups = [['lab', 'The lab'], ['life', 'Life']] as const;
+---
+<Base title="Projects">
+  <div class="wrap wide">
+    <div class="kicker">Projects</div>
+    <h1>What I'm working on</h1>
+    {groups.map(([key, label]) => (
+      <section style="margin-top:2rem">
+        <h2 style="font-size:1.2rem">{label}</h2>
+        <div class="grid">
+          {projects.filter((p) => p.section === key).map((p) => (
+            <a class="card" href={`/projects/${p.slug}/`}>
+              <span class={`status ${p.status}`}>{p.status}</span>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <p class="meta" style="margin-top:.6rem">{count(p.slug)} post{count(p.slug) === 1 ? '' : 's'}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
