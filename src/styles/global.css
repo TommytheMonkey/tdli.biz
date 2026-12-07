@@ -90,3 +90,15 @@ footer.site .wrap { max-width: 64rem; display: flex; justify-content: space-betw
   .hero h1 { font-size: 2.1rem; }
   nav a { margin-left: .8rem; }
 }
+
+/* Photos in posts */
+.prose p:has(> img) { margin: 1.6rem 0 .4rem; }
+.prose p:has(> img + img) { display: flex; gap: .5rem; }
+.prose p:has(> img + img) img { flex: 1 1 0; min-width: 0; height: 340px; object-fit: cover; }
+.prose .cap { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: 0 0 1.6rem; }
+.prose video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; margin-top: 1.6rem; }
+.prose .callout { font-family: var(--sans); font-size: 1rem; background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: .9rem 1.1rem; }
+@media (max-width: 600px) {
+  .prose p:has(> img + img) { flex-direction: column; }
+  .prose p:has(> img + img) img { height: auto; }
+}

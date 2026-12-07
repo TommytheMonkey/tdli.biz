@@ -13,4 +13,4 @@ Expect three kinds of posts:
 - **Ideas.** Half-formed thoughts on software, construction, and whatever I'm chewing on.
 - **Life.** Family, home, the occasional dog photo.
 
-First up: where the observatory stands right now.
+First up: [the whole Starlab story](/posts/2026-12-07-the-starlab-story/).
